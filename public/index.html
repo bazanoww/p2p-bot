@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Trading Platform</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>P2P Trading Platform</h1>
+            <nav>
+                <button onclick="navigate('home')">Главная</button>
+                <button onclick="navigate('profile')">Профиль</button>
+                <button onclick="navigate('orders')">Мои заказы</button>
+            </nav>
+        </header>
+        <main id="content">
+            <!-- Контент будет загружаться сюда -->
+        </main>
+    </div>
+    <script src="scripts/main.js"></script>
+	<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+    tg.onOpen(async (initData) => {
+        try {
+            // Проверяем корректность полученных данных
+            if (!initData || !initData.user) {
+                throw new Error('Неверные данные инициализации');
+            }
+
+            // Получаем данные пользователя
+            const { user } = initData;
+
+            // Отправляем данные на сервер
+            await fetch('/api/check-user', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    userId: user.id,
+                    username: user.username,
+                    firstName: user.first_name
+                })
+            });
+
+            // Отображаем интерфейс
+            document.body.innerHTML = '<h1>Добро пожаловать в P2P Trading!</h1>';
+
+        } catch (error) {
+            console.error('Ошибка инициализации:', error);
+            document.body.innerHTML = '<h1>Ошибка загрузки приложения</h1>';
+        }
+    });
+</script>
+</body>
+</html>
